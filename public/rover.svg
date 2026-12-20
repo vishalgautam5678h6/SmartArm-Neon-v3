@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 400">
+<defs>
+<linearGradient id="steel" x2=".25" y2="1"><stop stop-color="#647286"/><stop offset="1" stop-color="#222a35"/></linearGradient>
+<linearGradient id="yellow" x2="0" y2="1"><stop stop-color="#b7f34a"/><stop offset="1" stop-color="#84be22"/></linearGradient>
+<g id="wheel" stroke="#141e2c" stroke-width="3"><path fill="#182331" d="M-20-40l30-11c52-4 64 76 30 87L9 48Z"/><ellipse rx="34" ry="46" fill="url(#steel)"/><ellipse rx="22" ry="31" fill="#111b28"/><ellipse rx="14" ry="21" fill="#b7f34a"/><ellipse rx="6" ry="10" fill="#68788b"/><path d="M-16-39l21-8M-2-43l24-7M13-39l23-7M26-28l23-7M33-11l23-7M35 7l23-7M31 24l23-7M23 37l23-7" stroke="#475365" stroke-width="6"/></g>
+<g id="pivot"><circle cx="7" cy="-4" r="27" fill="#151e2a"/><circle r="26" fill="url(#steel)" stroke="#121e2b" stroke-width="3"/><circle r="17" fill="#b7f34a"/><circle r="10" fill="#384557"/><circle r="4" fill="#bfceda"/></g>
+</defs>
+<ellipse cx="262" cy="300" rx="227" ry="64" fill="#627286" opacity=".13"/>
+<g transform="matrix(1 .24 0 1 0 -30)">
+<use href="#wheel" x="120" y="289"/><use href="#wheel" x="358" y="210"/>
+<path fill="url(#steel)" d="M44 264l240-128 178 4v62L226 337 44 324Z"/>
+<path fill="#1c2836" d="M44 264l184 6v67l-184-13Z"/>
+<path fill="#657489" d="M44 264l235-132 183 8-234 130Z"/>
+<path fill="#b7f34a" d="M44 264l184 6 234-130v10L228 280 44 274Z"/>
+<path d="M78 293l48 2m-48 9 48 2" stroke="#0b121c" stroke-width="6"/>
+<use href="#wheel" x="220" y="316"/><use href="#wheel" x="384" y="225"/>
+</g>
+<g stroke="#1b2735" stroke-width="3" stroke-linejoin="round">
+<path fill="#334356" d="M117 227v-24l206-22v25l-55 49Z"/>
+<path fill="#8998aa" d="M117 203l65-51 141 29-55 48Z"/>
+<ellipse cx="225" cy="194" rx="64" ry="24" fill="#242e3c"/><ellipse cx="225" cy="182" rx="59" ry="22" fill="url(#yellow)"/>
+<path fill="#548012" d="M196 183l-56-109 34-20 98 123-22 11Z"/>
+<path fill="url(#yellow)" d="M196 183L127 86l32-26 87 106-17 23Z"/>
+<path d="M161 88l53 65" stroke="#608d20" stroke-width="10"/>
+<path fill="#749e17" d="M145 84l4-38 163-30 28 17-8 22-176 37Z"/>
+<path fill="url(#yellow)" d="M145 54l157-27 16 36-167 35Z"/>
+<path d="M184 69l92-17" stroke="#384253" stroke-width="12" stroke-linecap="round"/>
+<path fill="url(#steel)" d="M307 63l75 52 20-24-69-58Z"/>
+<path fill="url(#yellow)" d="M310 67l66 52 13-14-69-57Z"/>
+<path fill="#334254" d="M373 116l22-31 45 31-25 36Z"/>
+<path fill="url(#yellow)" d="M399 136l32-37 14 11-32 38Z"/>
+<path fill="url(#steel)" d="M440 112l40 1 25 33-11 3-22-21-37 2ZM419 140l9 42 35 14 6-10-28-18-6-38Z"/>
+<path fill="#202d3b" d="M106 218v-39l17-10 49 9v41l-16 10Z"/>
+<path fill="#495d71" d="M106 179l48 9v41l-48-11Z"/>
+<circle cx="128" cy="204" r="15" fill="#0b1725"/><circle cx="128" cy="204" r="8" fill="#55b1d8"/>
+</g>
+<use href="#pivot" x="148" y="76"/><use href="#pivot" x="309" y="46"/><use href="#pivot" x="218" y="166"/><circle cx="384" cy="103" r="12" fill="#202b39"/><circle cx="384" cy="103" r="6" fill="#dae0e9"/>
+</svg>

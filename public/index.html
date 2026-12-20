@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0a0f0c">
+  <title>Smart Arm • Rover Console</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="welcome">
+  <div id="gate">
+    <div class="art">
+      <strong>
+        <i>
+          <svg viewBox="0 0 32 32" width="25" height="25" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true">
+            <path d="M4 27h17M11 26l-4-12 13-8 6 6m-4 6 3-6 6 1"/>
+            <circle cx="7" cy="14" r="3" fill="#b7f34a"/>
+            <circle cx="20" cy="6" r="3" fill="#b7f34a"/>
+          </svg>
+        </i>
+        <span class="brand-text">SMART ARM <em>ROBOT</em><sub>ROBOT OPERATING SYSTEM</sub></span>
+      </strong>
+
+      <div class="illustration">
+        <div class="rover-glow" aria-hidden="true"></div>
+        <img src="rover.svg" alt="Green robotic arm on a mobile rover">
+      </div>
+
+      <div class="caption">
+        <small>01 &nbsp; / &nbsp; MOBILE MANIPULATOR</small>
+        <h2>Omnidirectional rover</h2>
+        <div class="specs">
+          <span class="chip">ESP32-CAM</span>
+          <span class="chip">5-Axis Arm</span>
+          <span class="chip">Mecanum Drive</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="entry">
+      <form id="auth">
+        <small class="kicker">OPERATOR ACCESS</small>
+        <h1>Welcome back</h1>
+        <p>Sign in to view the live camera, drive the rover and position the 5-axis robotic arm.</p>
+        <button type="submit" id="google">
+          <svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true">
+            <path d="M21 12a9 9 0 1 1-3-6.7" fill="none" stroke="#ea4335" stroke-width="4"/>
+            <path d="M4.2 7.5a9 9 0 0 0 0 9" fill="none" stroke="#fbbc05" stroke-width="4"/>
+            <path d="M4.2 16.5A9 9 0 0 0 18 18.7" fill="none" stroke="#34a853" stroke-width="4"/>
+            <path d="M17.5 19.1A9 9 0 0 0 21 12h-9" fill="none" stroke="#4285f4" stroke-width="4"/>
+          </svg>
+          <span id="gtext">Continue with Google</span>
+        </button>
+        <div id="error" role="alert"></div>
+        <div class="or">or</div>
+        <button type="button" id="demo">Explore demo <span>→</span></button>
+        <p class="note">Demo mode lets you test every control with zero hardware commands.</p>
+      </form>
+      <footer>Restricted access &nbsp; · &nbsp; Firebase Authentication</footer>
+    </div>
+  </div>
+
+  <div id="console" hidden>
+    <header>
+      <strong>
+        <i>
+          <svg viewBox="0 0 32 32" width="25" height="25" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true">
+            <path d="M4 27h17M11 26l-4-12 13-8 6 6m-4 6 3-6 6 1"/>
+            <circle cx="7" cy="14" r="3" fill="#b7f34a"/>
+            <circle cx="20" cy="6" r="3" fill="#b7f34a"/>
+          </svg>
+        </i>
+        <span class="brand-text">SMART ARM <em>ROBOT</em><sub>ROBOT OPERATING SYSTEM</sub></span>
+      </strong>
+      <div class="row header-actions">
+        <b id="state">● Demo mode</b>
+        <button type="button" id="halt">E-STOP</button>
+        <button type="button" id="login">Exit demo</button>
+      </div>
+    </header>
+
+    <main>
+      <div class="telemetry" aria-label="System telemetry summary">
+        <div class="metric">
+          <small>LINK</small>
+          <strong id="t-link">Demo local</strong>
+        </div>
+        <div class="metric">
+          <small>DRIVE</small>
+          <strong id="t-drive">Disarmed · 120 PWM</strong>
+        </div>
+        <div class="metric">
+          <small>CAMERA</small>
+          <strong id="t-cam">Standby</strong>
+        </div>
+        <div class="metric">
+          <small>CLOCK</small>
+          <strong id="t-clock">--:--:--</strong>
+        </div>
+      </div>
+
+      <div class="grid">
+        <section class="vision-card">
+          <div class="row">
+            <h2>Vision system</h2>
+            <small id="signal">ESP32-CAM / OFF</small>
+          </div>
+          <div id="screen">
+            <div class="hud-corners" aria-hidden="true"></div>
+            <div class="hud-top">
+              <span id="cam-badge" class="cam-badge"><i></i>STANDBY</span>
+              <button type="button" id="expand" aria-label="Toggle fullscreen" title="Fullscreen">
+                <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true">
+                  <path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/>
+                </svg>
+              </button>
+            </div>
+            <div class="scanline" aria-hidden="true"></div>
+            <div id="placeholder">
+              <svg viewBox="0 0 200 140" width="190" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round" aria-hidden="true">
+                <g stroke="#39482e" stroke-width="1">
+                  <ellipse cx="100" cy="118" rx="93" ry="16"/>
+                  <ellipse cx="100" cy="118" rx="72" ry="10"/>
+                </g>
+                <path d="M68 92L48 48 108 17 147 45 M80 90L65 54 107 32 139 55 M142 50L164 46 175 58 M142 50L148 71 164 76"/>
+                <g fill="#10170f">
+                  <circle cx="56" cy="50" r="11"/>
+                  <circle cx="108" cy="24" r="9"/>
+                  <circle cx="143" cy="49" r="7"/>
+                  <rect x="34" y="90" width="126" height="21" rx="7"/>
+                  <circle cx="58" cy="109" r="14"/>
+                  <circle cx="135" cy="109" r="14"/>
+                </g>
+              </svg>
+              <p id="hint">Waiting for camera connection</p>
+            </div>
+            <img hidden id="feed" alt="ESP32 camera stream">
+          </div>
+          <form id="camera">
+            <input id="url" type="text" inputmode="url" autocomplete="off" spellcheck="false" required placeholder="http://192.168.1.50:81/stream" aria-label="MJPEG URL">
+            <button type="submit" class="primary">Connect</button>
+            <button type="button" id="off">Off</button>
+          </form>
+          <div class="row">
+            <small>MJPEG · SAME WI-FI</small>
+            <a id="external" target="_blank" rel="noopener noreferrer" hidden>Open separately ↗</a>
+          </div>
+        </section>
+
+        <section class="drive-card">
+          <div class="row">
+            <h2>Drive controller</h2>
+            <small id="direction">STOP</small>
+          </div>
+          <div id="pad">
+            <button type="button" data-d="rotl" aria-label="Rotate left" title="Rotate left (Q)">
+              <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true">
+                <path d="M3 10A9 9 0 1 1 7 20M3 3v7h7"/>
+              </svg>
+            </button>
+            <button type="button" data-d="forward" aria-label="Forward" title="Forward (W / ↑)">
+              <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true">
+                <path d="M12 21V3M4 11l8-8 8 8"/>
+              </svg>
+            </button>
+            <button type="button" data-d="rotr" aria-label="Rotate right" title="Rotate right (E)">
+              <svg viewBox="0 0 24 24" style="transform:scaleX(-1)" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true">
+                <path d="M3 10A9 9 0 1 1 7 20M3 3v7h7"/>
+              </svg>
+            </button>
+            <button type="button" data-d="left" aria-label="Strafe left" title="Strafe left (A / ←)">
+              <svg viewBox="0 0 24 24" style="transform:rotate(-90deg)" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true">
+                <path d="M12 21V3M4 11l8-8 8 8"/>
+              </svg>
+            </button>
+            <button type="button" id="stop" aria-label="Stop rover">STOP</button>
+            <button type="button" data-d="right" aria-label="Strafe right" title="Strafe right (D / →)">
+              <svg viewBox="0 0 24 24" style="transform:rotate(90deg)" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true">
+                <path d="M12 21V3M4 11l8-8 8 8"/>
+              </svg>
+            </button>
+            <span>Strafe</span>
+            <button type="button" data-d="backward" aria-label="Backward" title="Backward (S / ↓)">
+              <svg viewBox="0 0 24 24" style="transform:rotate(180deg)" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true">
+                <path d="M12 21V3M4 11l8-8 8 8"/>
+              </svg>
+            </button>
+            <span>Strafe</span>
+          </div>
+
+          <p class="key-hints">
+            Hold button or keys:
+            <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>
+            <kbd>Q</kbd><kbd>E</kbd>
+            · <kbd>Space</kbd> Stop
+          </p>
+
+          <div class="speed-block">
+            <div class="row">Drive speed <output id="speed" for="power">120 / 255</output></div>
+            <input type="range" id="power" min="40" max="255" value="120" aria-label="Speed">
+            <div class="presets" role="group" aria-label="Speed presets">
+              <button type="button" class="pill" data-speed="80">Slow</button>
+              <button type="button" class="pill active" data-speed="120">Cruise</button>
+              <button type="button" class="pill" data-speed="185">Fast</button>
+              <button type="button" class="pill" data-speed="240">Turbo</button>
+            </div>
+          </div>
+
+          <div class="row">
+            <button type="button" id="enable" class="primary">Enable drive</button>
+          </div>
+        </section>
+
+        <section class="arm">
+          <div class="row arm-head">
+            <h2>Servo position</h2>
+            <div class="arm-actions">
+              <div class="presets pose-presets" role="group" aria-label="Arm pose presets">
+                <button type="button" class="pill" data-pose="home">Home</button>
+                <button type="button" class="pill" data-pose="rest">Rest</button>
+                <button type="button" class="pill" data-pose="pick">Pick</button>
+                <button type="button" class="pill" data-pose="reach">Reach</button>
+              </div>
+              <button type="button" id="apply">Apply pose</button>
+            </div>
+          </div>
+          <div id="joints"></div>
+        </section>
+      </div>
+
+      <div class="status-bar" role="status">
+        <span class="status-dot" aria-hidden="true"></span>
+        <p id="msg">Demo only · No robot commands sent. Enable drive to try the controls.</p>
+        <small id="msg-time">--:--:--</small>
+      </div>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
