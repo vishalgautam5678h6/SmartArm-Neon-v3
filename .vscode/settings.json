@@ -1,5 +1,6 @@
 {
   "liveServer.settings.host": "localhost",
   "liveServer.settings.useLocalIp": false,
-  "liveServer.settings.root": "/public"
+  "liveServer.settings.root": "/public",
+  "liveServer.settings.port": 5501
 }
